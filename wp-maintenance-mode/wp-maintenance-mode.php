@@ -4,7 +4,7 @@
  *
  * Plugin Name: LightStart - Maintenance Mode, Coming Soon and Landing Page Builder
  * Description: Adds a splash page to your site that lets visitors know your site is down for maintenance. It's perfect for a coming soon or landing page.
- * Version: 2.6.26
+ * Version: 2.6.27
  * Author: Themeisle
  * Author URI: https://themeisle.com/
  * Twitter: themeisle
@@ -107,6 +107,22 @@ add_filter(
 				__( 'Give me the emails collected by my maintenance page since Monday.', 'wp-maintenance-mode' ),
 			),
 			'ability_prefix' => 'lightstart',
+		);
+	}
+);
+
+add_filter(
+	'wp_maintenance_mode_support_hub_metadata',
+	function () {
+		return array(
+			'is_pro' => false,
+			'links'  => array(
+				array(
+					'icon' => 'groups',
+					'text' => __( 'Community Forum', 'wp-maintenance-mode' ),
+					'url'  => 'https://wordpress.org/support/plugin/wp-maintenance-mode/',
+				),
+			),
 		);
 	}
 );
